@@ -888,3 +888,5 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 /* Evita que taules i textos llargs desbordin les columnes en mòbil */
 .col-2 > * { min-width: 0; }
 .ue-taula-wrap { overflow-x: auto; }
+/* Enllaços de fonts al peu de les seccions */
+.seccio-wrap p[style*="font-size:.8rem"] a { color: var(--vermell); }
