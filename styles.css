@@ -810,3 +810,81 @@ h2.ue-nom em { color:#f5c842; font-style:italic; }
 .site-footer-simple a { color: var(--groc); text-decoration: none; font-family:'Space Mono',monospace; font-size: 0.72rem; letter-spacing: 0.06em; }
 .site-footer-simple a:hover { text-decoration: underline; }
 .site-footer-simple p { font-size: 0.78rem; margin-top: 0.75rem; }
+
+/* ═══ ACCESSIBILITAT I ENLLAÇOS SPA (portada) ═══ */
+:where(a.menu-card, a.topbar-logo, a.footer-titol, a.back-home) { color: inherit; text-decoration: none; }
+:where(a.menu-card, a.footer-titol) { display: block; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--groc); outline-offset: 2px; border-radius: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ═══ PÀGINES ESTÀTIQUES: capçalera, navegació, idioma, peu ═══ */
+.sg-head-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.sg-lang { display: inline-flex; gap: 0.3rem; }
+.sg-lang[hidden] { display: none; }
+.sg-lang button {
+  font-family: 'Space Mono', monospace; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase;
+  background: transparent; color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 3px; padding: 0.3rem 0.55rem; min-height: 32px; min-width: 38px; cursor: pointer;
+}
+.sg-lang button:hover { color: white; border-color: white; }
+.sg-lang button[aria-pressed="true"] { background: var(--groc); border-color: var(--groc); color: var(--fosc); font-weight: 700; }
+.site-header-simple .breadcrumb { display: block; margin-top: 0.45rem; }
+.sg-nav { position: sticky; top: 0; z-index: 90; background: var(--fosc); border-bottom: 3px solid var(--groc); box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+.sg-nav-in { max-width: 1200px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.sg-nav-in::-webkit-scrollbar { display: none; }
+.sg-nav a {
+  flex-shrink: 0; font-family: 'Space Mono', monospace; font-size: 0.66rem; letter-spacing: 0.07em; text-transform: uppercase;
+  color: rgba(255,255,255,0.72); text-decoration: none; padding: 0 0.95rem; line-height: 46px; white-space: nowrap;
+  border-bottom: 3px solid transparent; margin-bottom: -3px; transition: color 0.18s;
+}
+.sg-nav a:hover, .sg-nav a[aria-current="page"] { color: var(--groc); border-bottom-color: var(--groc); }
+.sg-nav a.sg-nav-ai { color: var(--groc); margin-left: auto; }
+.sg-totop {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 95; width: 46px; height: 46px; border-radius: 50%;
+  border: none; background: var(--vermell); color: white; font-size: 1.2rem; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity 0.2s, transform 0.2s;
+}
+.sg-totop.visible { opacity: 1; pointer-events: auto; transform: none; }
+.sg-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--groc); z-index: 100; width: 0; }
+.sg-footer { text-align: left; }
+.sg-foot-grid { max-width: 980px; margin: 0 auto 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.75rem; }
+.sg-foot-title { font-family: 'Playfair Display', serif; font-size: 1.05rem !important; font-weight: 700; color: white; margin: 0 0 0.6rem !important; }
+.sg-footer ul { list-style: none; }
+.sg-footer li { margin-bottom: 0.35rem; }
+.sg-footer li a { font-family: 'Source Serif 4', serif; font-size: 0.9rem; letter-spacing: 0; color: rgba(255,255,255,0.72); }
+.sg-footer li a:hover { color: var(--groc); text-decoration: none; }
+.sg-foot-bottom { max-width: 980px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; }
+@media (max-width: 600px) {
+  .site-header-simple { padding: 0.9rem 1rem; }
+  .seccio-wrap .contenidor { padding: 0 1.1rem; }
+  .sg-nav a { padding: 0 0.75rem; }
+}
+@media print { .sg-nav, .sg-totop, .sg-lang, .sg-progress, #chat-fab, #chat-panel, #announce-bar { display: none !important; } }
+
+/* ═══ MÒBIL: menys espai buit i capçalera més compacta ═══ */
+@media (max-width: 600px) {
+  .pagina > .topbar + .seccio-wrap, main.seccio-wrap { padding-top: 1.75rem; }
+  .seccio-cap[style*="margin-top:3rem"] { margin-top: 1rem !important; }
+  .back-home { margin-bottom: 0.75rem; }
+  #img-escut2 { display: none; }
+  #announce-bar { padding: 0.45rem 0.9rem !important; gap: 0.5rem !important; }
+  #announce-bar > span:first-of-type { display: none !important; }
+  #announce-bar > span:nth-of-type(2) { font-size: 0.8rem !important; line-height: 1.35; }
+  #announce-bar > span:nth-of-type(3) { font-size: 0.55rem !important; padding: 0.15rem 0.45rem !important; }
+}
+/* Botó flotant de l'assistent: només icona en mòbil perquè no tapi el text */
+@media (max-width: 600px) {
+  #chat-fab { padding: 0 !important; width: 56px !important; height: 56px !important; border-radius: 50% !important; justify-content: center !important; gap: 0 !important; }
+  #chat-fab .fab-label { display: none !important; }
+}
+/* Capçalera de les pàgines estàtiques: logo + idioma a dalt, ruta a sota */
+.site-header-simple:has(.sg-head-row) { display: block; }
+.site-header-simple .sg-head-row { max-width: 1200px; margin: 0 auto; }
+.site-header-simple .sg-head-row + .breadcrumb { max-width: 1200px; margin: 0.4rem auto 0; }
+/* Evita que taules i textos llargs desbordin les columnes en mòbil */
+.col-2 > * { min-width: 0; }
+.ue-taula-wrap { overflow-x: auto; }
