@@ -1,16 +1,6 @@
+# Guia de Sant Andreu de Palomar — tota la web és pública
 User-agent: *
 Allow: /
+Disallow: /.netlify/
 
-# Sitemap
 Sitemap: https://santandreudepalomar.com/sitemap.xml
-
-# Google
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 0
-
-# Bing
-User-agent: Bingbot
-Allow: /
-
-# No bloquejar res — tota la web és pública
