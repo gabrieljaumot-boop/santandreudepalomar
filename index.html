@@ -7158,9 +7158,10 @@ async function sendMsg() {
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({messages:hist.slice(-20)})
     });
-    const d = await r.json();
+    let d = {};
+    try { d = await r.json(); } catch (_) { d = { code: 'http ' + r.status }; }
     const reply = d.content?.[0]?.text;
-    if (!reply) throw new Error('empty');
+    if (!reply) throw new Error(d.code || ('http ' + r.status));
     hist.push({role:'assistant',content:reply});
     hideTyping();
     addBot(reply);
@@ -7172,7 +7173,9 @@ async function sendMsg() {
       es: 'Lo siento, ahora mismo no puedo responder. Vuelve a intentarlo en un rato.',
       en: 'Sorry, I can\'t answer right now. Please try again in a moment.'
     };
-    addBot(errMsgs[LANG] || errMsgs.ca);
+    // El codi ajuda a diagnosticar (timeout, 401 authentication_error, no_api_key…)
+    addBot((errMsgs[LANG] || errMsgs.ca) + (e && e.message ? '\n\n(codi: ' + e.message + ')' : ''));
+    console.warn('Assistent: error', e && e.message);
   }
   busy = false;
   document.getElementById('chat-send-btn').disabled = false;
