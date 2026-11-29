@@ -24,17 +24,32 @@
 
   function init() {
     // El selector només té sentit si la pàgina té contingut traduït
-    var translatable = document.querySelectorAll('[data-es]:not(.sg-i18n)').length > 0;
+    var fixed = document.documentElement.hasAttribute('data-sg-fixed'); // pàgina ja traduïda (/es/…, /en/…)
+    var translatable = fixed || document.querySelectorAll('[data-es]:not(.sg-i18n)').length > 0;
+    var declared = (document.documentElement.getAttribute('lang') || 'ca').slice(0, 2);
+    // Versions de la mateixa pàgina en altres llengües (hreflang)
+    var alt = {};
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+      alt[l.getAttribute('hreflang')] = l.getAttribute('href');
+    });
     var box = document.querySelector('.sg-lang');
     if (box && translatable) {
       box.hidden = false;
       box.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-lang]');
-        if (b) setLang(b.getAttribute('data-lang'), true);
+        if (!b) return;
+        var l = b.getAttribute('data-lang');
+        try { localStorage.setItem(KEY, l); } catch (err) {}
+        if (alt[l] && l !== declared) { location.href = alt[l].replace(/^https?:\/\/[^/]+/, ''); return; }
+        setLang(l, true);
       });
     }
-    var declared = (document.documentElement.getAttribute('lang') || 'ca').slice(0, 2);
-    if (translatable) {
+    if (fixed) {
+      try { localStorage.setItem(KEY, declared); } catch (e) {}
+      document.querySelectorAll('.sg-lang button').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-lang') === declared ? 'true' : 'false');
+      });
+    } else if (translatable) {
       var l = getLang();
       if (l !== 'ca') setLang(l, false); else setLang('ca', false);
     } else {
