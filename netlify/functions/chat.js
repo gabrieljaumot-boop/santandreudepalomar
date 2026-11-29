@@ -5,7 +5,7 @@ const SYSTEM_PROMPT = require('./system-prompt.js');
 
 // Models per ordre de preferència: si l'API no reconeix el primer, prova el següent
 const MODELS = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
-const MAX_TOKENS = 700;
+const MAX_TOKENS = 1200;   // marge per si el model raona abans de respondre
 const MAX_MESSAGES = 20;      // últims torns que s'envien
 const MAX_CHARS = 2000;       // per missatge de l'usuari
 const DEADLINE_MS = 9000;     // Netlify talla les funcions síncrones als 10 s
@@ -57,7 +57,17 @@ exports.handler = async (event) => {
     let last;
     for (const model of MODELS) {
       last = await callModel(model, messages, controller.signal);
-      if (last.ok) return json(200, { content: last.data.content, model });
+      if (last.ok) {
+        // Els models nous poden retornar altres blocs (p. ex. raonament) abans del text:
+        // ens quedem només amb els blocs de text i els unim
+        const blocks = Array.isArray(last.data.content) ? last.data.content : [];
+        const text = blocks.filter((b) => b && b.type === 'text' && b.text).map((b) => b.text).join('\n\n').trim();
+        if (!text) {
+          console.error('Resposta sense text', model, last.data.stop_reason, JSON.stringify(blocks.map((b) => b && b.type)));
+          return json(502, { error: 'empty', code: 'empty ' + (last.data.stop_reason || '') });
+        }
+        return json(200, { content: [{ type: 'text', text }], model });
+      }
       const type = last.data && last.data.error && last.data.error.type;
       console.error('Anthropic API error', model, last.status, JSON.stringify(last.data).slice(0, 500));
       // Només té sentit provar un altre model si el problema és el model

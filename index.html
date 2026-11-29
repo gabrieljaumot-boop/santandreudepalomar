@@ -7160,7 +7160,7 @@ async function sendMsg() {
     });
     let d = {};
     try { d = await r.json(); } catch (_) { d = { code: 'http ' + r.status }; }
-    const reply = d.content?.[0]?.text;
+    const reply = (Array.isArray(d.content) ? d.content : []).filter(b => b && b.type === 'text' && b.text).map(b => b.text).join('\n\n').trim();
     if (!reply) throw new Error(d.code || ('http ' + r.status));
     hist.push({role:'assistant',content:reply});
     hideTyping();
