@@ -1,0 +1,15 @@
+{
+  "name": "Guia de Sant Andreu de Palomar",
+  "short_name": "Sant Andreu",
+  "description": "La guia del poble dins Barcelona: història, barris, bars, Festa Major i transport.",
+  "lang": "ca",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#c0392b",
+  "icons": [
+    { "src": "/images/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
